@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pati-wa-bot
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: node bot.js
+    healthCheckPath: /
+    envVars:
+      - key: BOT_KEY
+        sync: false
+      - key: WORKER_URL
+        value: https://pati-ai.pasamyedek10.workers.dev
